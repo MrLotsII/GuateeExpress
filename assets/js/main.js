@@ -13,7 +13,7 @@
   });
 
   // qty → totals
-  const prices = { '1': 299, '2': 499, '3': 699 };
+  const prices = { '1': 190, '2': 300, '3': 400 };
   const subEl = document.getElementById('subtotal');
   const totEl = document.getElementById('total');
   const qtyInputs = document.querySelectorAll('input[name="qty"]');

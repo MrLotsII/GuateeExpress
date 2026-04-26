@@ -217,6 +217,13 @@ h1, h2, h3 {
   color: var(--text-soft);
   text-decoration: line-through;
 }
+.price__from {
+  font-size: 14px;
+  color: var(--text-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 .price__save {
   background: var(--green-soft);
   color: var(--green-dark);

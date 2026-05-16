@@ -1,0 +1,24 @@
+<!--
+  Custom product template for Candida Cleanse landing.
+
+  HOW TO USE:
+  In Shopify admin → Products → [Candida Cleanse product]
+    → "Theme templates" section in sidebar
+    → select "candida-cleanse"
+    → Save.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+{{ 'cc-styles.css' | asset_url | stylesheet_tag }}
+
+<div class="cc-page" itemscope itemtype="http://schema.org/Product">
+  <meta itemprop="name" content="{{ product.title }}">
+  <meta itemprop="description" content="{{ product.description | strip_html | escape }}">
+
+  {% section 'cc-candida-landing' %}
+</div>
+
+<script src="{{ 'cc-script.js' | asset_url }}" defer></script>

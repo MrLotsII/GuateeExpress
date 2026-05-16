@@ -1,0 +1,333 @@
+{%- assign first_variant = product.variants.first -%}
+{%- assign main_image = product.featured_image | default: product.images.first -%}
+
+<!-- top banner -->
+<div class="cc-top-bar">
+  <div class="cc-top-bar__inner">
+    <span>🚚 ENVÍO GRATIS A TODA GUATEMALA</span>
+    <span class="cc-top-bar__sep">·</span>
+    <span>💵 PAGO CONTRA ENTREGA</span>
+  </div>
+</div>
+
+<!-- hero / product -->
+<section class="cc-hero">
+  <div class="cc-container cc-hero__grid">
+
+    <div class="cc-hero__gallery">
+      <div class="cc-gallery__main">
+        <img id="ccGalleryMain"
+             src="{{ main_image | img_url: 'master' }}"
+             alt="{{ product.title }}"
+             loading="eager">
+        <span class="cc-gallery__badge">OFERTA LIMITADA</span>
+      </div>
+      <div class="cc-gallery__thumbs" id="ccGalleryThumbs">
+        {%- for image in product.images limit: 4 -%}
+          <button type="button"
+                  class="cc-gallery__thumb {% if forloop.first %}is-active{% endif %}"
+                  data-src="{{ image | img_url: 'master' }}"
+                  aria-label="Imagen {{ forloop.index }}">
+            <img src="{{ image | img_url: '200x200' }}" alt="">
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="cc-hero__info">
+      <div class="cc-rating">
+        <span class="cc-rating__stars" aria-hidden="true">★★★★★</span>
+        <span class="cc-rating__text">4.9/5 · +2,340 clientes satisfechos</span>
+      </div>
+
+      <p class="cc-hero__eyebrow">Tu renacer desde adentro</p>
+      <h1 class="cc-hero__title">{{ product.title | default: 'Candida Cleanse' }}</h1>
+      <p class="cc-hero__subtitle">Controla antojos, desinflama el abdomen y combate el cansancio — sin dietas estrictas.</p>
+
+      <ul class="cc-hero__bullets">
+        <li>✅ Reduce la <strong>hinchazón</strong> y mejora la digestión</li>
+        <li>✅ Controla los <strong>antojos de azúcar</strong> y carbohidratos</li>
+        <li>✅ Aumenta tu <strong>energía</strong> y reduce la fatiga</li>
+        <li>✅ Mejora el aspecto de tu <strong>piel</strong></li>
+        <li>✅ Favorece la <strong>pérdida de peso</strong> sin dietas estrictas</li>
+      </ul>
+
+      <div class="cc-price">
+        <span class="cc-price__from">Desde</span>
+        <span class="cc-price__current">Q 190</span>
+        <span class="cc-price__save">¡Lleva 2 por Q 300 y ahorra!</span>
+      </div>
+
+      <!-- order form posts to Shopify cart, then redirects to checkout -->
+      <form class="cc-order-form"
+            id="ccOrderForm"
+            action="/cart/add"
+            method="post"
+            enctype="multipart/form-data"
+            novalidate>
+        <input type="hidden" name="form_type" value="product">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="id" value="{{ first_variant.id }}">
+        <input type="hidden" name="quantity" id="ccQtyInput" value="1">
+        <input type="hidden" name="return_to" value="/checkout">
+
+        <h2 class="cc-order-form__title">📦 Completa tu pedido</h2>
+
+        <div class="cc-qty">
+          <label class="cc-qty__option">
+            <input type="radio" name="cc_qty" value="1" checked>
+            <div class="cc-qty__card">
+              <strong>1 Frasco</strong>
+              <span class="cc-qty__price">Q 190</span>
+              <small class="cc-qty__note">Tratamiento básico</small>
+            </div>
+          </label>
+          <label class="cc-qty__option">
+            <input type="radio" name="cc_qty" value="2">
+            <div class="cc-qty__card cc-qty__card--popular">
+              <span class="cc-qty__tag">MÁS VENDIDO</span>
+              <strong>2 Frascos</strong>
+              <span class="cc-qty__price">Q 300</span>
+              <small class="cc-qty__note">Ahorras Q 80</small>
+            </div>
+          </label>
+          <label class="cc-qty__option">
+            <input type="radio" name="cc_qty" value="3">
+            <div class="cc-qty__card">
+              <strong>3 Frascos</strong>
+              <span class="cc-qty__price">Q 400</span>
+              <small class="cc-qty__note">Ahorras Q 170</small>
+            </div>
+          </label>
+        </div>
+
+        <div class="cc-form-row">
+          <input type="text" name="properties[Nombre]" placeholder="Nombre completo" required>
+        </div>
+        <div class="cc-form-row">
+          <input type="tel" name="properties[Teléfono]" placeholder="Teléfono / WhatsApp" required pattern="[0-9 +]{8,}">
+        </div>
+        <div class="cc-form-row cc-form-row--two">
+          <select name="properties[Departamento]" required>
+            <option value="">Departamento</option>
+            <option>Guatemala</option>
+            <option>Sacatepéquez</option>
+            <option>Chimaltenango</option>
+            <option>Escuintla</option>
+            <option>Quetzaltenango</option>
+            <option>Alta Verapaz</option>
+            <option>Baja Verapaz</option>
+            <option>Chiquimula</option>
+            <option>El Progreso</option>
+            <option>Huehuetenango</option>
+            <option>Izabal</option>
+            <option>Jalapa</option>
+            <option>Jutiapa</option>
+            <option>Petén</option>
+            <option>Quiché</option>
+            <option>Retalhuleu</option>
+            <option>San Marcos</option>
+            <option>Santa Rosa</option>
+            <option>Sololá</option>
+            <option>Suchitepéquez</option>
+            <option>Totonicapán</option>
+            <option>Zacapa</option>
+          </select>
+          <input type="text" name="properties[Municipio]" placeholder="Municipio / Zona" required>
+        </div>
+        <div class="cc-form-row">
+          <input type="text" name="properties[Dirección]" placeholder="Dirección exacta de entrega" required>
+        </div>
+        <div class="cc-form-row">
+          <textarea name="properties[Notas]" rows="2" placeholder="Referencias o notas (opcional)"></textarea>
+        </div>
+
+        <div class="cc-totals">
+          <div class="cc-totals__row"><span>Subtotal</span><strong id="ccSubtotal">Q 190</strong></div>
+          <div class="cc-totals__row"><span>Envío</span><strong class="cc-totals__free">GRATIS</strong></div>
+          <div class="cc-totals__row cc-totals__row--final"><span>Total a pagar</span><strong id="ccTotal">Q 190</strong></div>
+        </div>
+
+        <button type="submit" class="cc-cta cc-cta--primary">
+          🛒 COMPRAR AHORA — PAGO CONTRA ENTREGA
+        </button>
+
+        <p class="cc-order-form__note">🔒 Compra segura · Pagas al recibir tu pedido</p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- trust badges -->
+<section class="cc-trust">
+  <div class="cc-container cc-trust__grid">
+    <div class="cc-trust__item">
+      <div class="cc-trust__icon">🚚</div>
+      <strong>Envío gratis</strong>
+      <span>A toda Guatemala</span>
+    </div>
+    <div class="cc-trust__item">
+      <div class="cc-trust__icon">💵</div>
+      <strong>Pago contra entrega</strong>
+      <span>Recibes y pagas</span>
+    </div>
+    <div class="cc-trust__item">
+      <div class="cc-trust__icon">🌿</div>
+      <strong>100% natural</strong>
+      <span>Sin químicos</span>
+    </div>
+    <div class="cc-trust__item">
+      <div class="cc-trust__icon">💬</div>
+      <strong>Atención 24/7</strong>
+      <span>Te resolvemos cualquier duda</span>
+    </div>
+  </div>
+</section>
+
+<!-- problem -->
+<section class="cc-section cc-problem">
+  <div class="cc-container">
+    <h2 class="cc-section__title">¿Te identificas con alguno de estos síntomas?</h2>
+    <p class="cc-section__lead">La cándida es un hongo que vive en tu intestino. Cuando se desequilibra, aparecen señales que muchas mujeres ignoran:</p>
+    <div class="cc-problem__grid">
+      <div class="cc-problem__card">😴 Cansancio constante sin razón aparente</div>
+      <div class="cc-problem__card">🍩 Antojos incontrolables de azúcar y harinas</div>
+      <div class="cc-problem__card">🎈 Hinchazón y gases después de cada comida</div>
+      <div class="cc-problem__card">🧠 Niebla mental y dificultad para concentrarte</div>
+      <div class="cc-problem__card">😣 Cambios de humor e irritabilidad</div>
+      <div class="cc-problem__card">💤 Mala calidad de sueño</div>
+    </div>
+  </div>
+</section>
+
+<!-- benefits -->
+<section class="cc-section cc-benefits">
+  <div class="cc-container">
+    <h2 class="cc-section__title">6 razones por las que Candida Cleanse funciona</h2>
+    <p class="cc-section__lead">Resultados visibles desde la primera semana. Tu cuerpo recupera el equilibrio que perdió.</p>
+    <div class="cc-benefits__grid">
+      <article class="cc-benefit"><div class="cc-benefit__num">01</div><h3>Reduce la hinchazón</h3><p>Desinflama el abdomen y mejora la digestión desde los primeros días.</p></article>
+      <article class="cc-benefit"><div class="cc-benefit__num">02</div><h3>Controla antojos</h3><p>Frena los antojos intensos de azúcar y carbohidratos sin esfuerzo.</p></article>
+      <article class="cc-benefit"><div class="cc-benefit__num">03</div><h3>Elimina toxinas</h3><p>Combate el exceso de cándida y los hongos que afectan tu organismo.</p></article>
+      <article class="cc-benefit"><div class="cc-benefit__num">04</div><h3>Más energía</h3><p>Aumenta tu vitalidad y reduce la fatiga crónica que arrastras hace meses.</p></article>
+      <article class="cc-benefit"><div class="cc-benefit__num">05</div><h3>Piel más limpia</h3><p>Notarás menos granitos y rojeces al equilibrar tu microbiota interna.</p></article>
+      <article class="cc-benefit"><div class="cc-benefit__num">06</div><h3>Pérdida de peso</h3><p>Favorece bajar de peso de forma natural, sin dietas restrictivas.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ingredients -->
+<section class="cc-section cc-ingredients">
+  <div class="cc-container">
+    <h2 class="cc-section__title">Ingredientes que respaldan tu cambio</h2>
+    <p class="cc-section__lead">Fórmula 100% natural con extractos botánicos seleccionados.</p>
+    <div class="cc-ingredients__grid">
+      <div class="cc-ingredient"><span class="cc-ingredient__emoji">🌿</span><strong>Orégano</strong><p>Antifúngico natural que combate directamente la cándida.</p></div>
+      <div class="cc-ingredient"><span class="cc-ingredient__emoji">🍃</span><strong>Aloe Vera</strong><p>Repara el intestino y ayuda a eliminar toxinas.</p></div>
+      <div class="cc-ingredient"><span class="cc-ingredient__emoji">🍄</span><strong>Hongo Reishi</strong><p>Refuerza las defensas y combate la fatiga.</p></div>
+      <div class="cc-ingredient"><span class="cc-ingredient__emoji">🌾</span><strong>Ajenjo</strong><p>Purifica y desintoxica el sistema digestivo.</p></div>
+      <div class="cc-ingredient"><span class="cc-ingredient__emoji">🍁</span><strong>Cáscara de Nogal Negro</strong><p>Equilibra la microbiota y reduce los hongos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- testimonials -->
+<section class="cc-section cc-testimonials">
+  <div class="cc-container">
+    <h2 class="cc-section__title">Mujeres que ya cambiaron su vida</h2>
+    <div class="cc-testimonials__grid">
+      <article class="cc-testimonial">
+        <div class="cc-testimonial__stars">★★★★★</div>
+        <p>"Bajé la hinchazón en una semana. Yo siempre andaba con el estómago como pelota y ahora me siento liviana. Ya pedí mi segundo frasco."</p>
+        <footer><strong>María José R.</strong><span>Ciudad de Guatemala</span></footer>
+      </article>
+      <article class="cc-testimonial">
+        <div class="cc-testimonial__stars">★★★★★</div>
+        <p>"Lo que más me sorprendió fue que dejé de tener antojos de pan dulce a media tarde. Eso para mí era imposible. Recomendado 100%."</p>
+        <footer><strong>Lucía M.</strong><span>Quetzaltenango</span></footer>
+      </article>
+      <article class="cc-testimonial">
+        <div class="cc-testimonial__stars">★★★★★</div>
+        <p>"Llegó rapidísimo y pagué cuando lo recibí. A las 3 semanas ya tenía más energía y mejor digestión. Vale cada quetzal."</p>
+        <footer><strong>Andrea P.</strong><span>Antigua Guatemala</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- howto -->
+<section class="cc-section cc-howto">
+  <div class="cc-container">
+    <h2 class="cc-section__title">¿Cómo se toma?</h2>
+    <p class="cc-section__lead">Toma <strong>1 cápsula al día</strong> con tu última comida o 30 minutos antes de dormir. Para resultados óptimos, te recomendamos el plan de 8 a 12 semanas.</p>
+
+    <h3 class="cc-howto__weekly-title">Tu progreso semana a semana</h3>
+    <div class="cc-howto__steps">
+      <div class="cc-howto__step"><span class="cc-howto__num">1</span><h3>Semana 1</h3><p>Menos antojos y menos hinchazón.</p></div>
+      <div class="cc-howto__step"><span class="cc-howto__num">2</span><h3>Semana 2</h3><p>Digestión más ligera, más energía.</p></div>
+      <div class="cc-howto__step"><span class="cc-howto__num">3</span><h3>Semana 3</h3><p>Abdomen más plano, mejor estado de ánimo.</p></div>
+      <div class="cc-howto__step"><span class="cc-howto__num">4</span><h3>Semana 4+</h3><p>Tu transformación está en marcha.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="cc-section cc-faq">
+  <div class="cc-container cc-faq__inner">
+    <h2 class="cc-section__title">Preguntas frecuentes</h2>
+    <details class="cc-faq__item">
+      <summary>¿Cuánto tarda en llegar mi pedido?</summary>
+      <p>Entregamos a todo Guatemala en <strong>1 a 3 días hábiles</strong>. Te avisamos cuando tu pedido salga para entrega.</p>
+    </details>
+    <details class="cc-faq__item">
+      <summary>¿Realmente pago cuando lo recibo?</summary>
+      <p>Sí. Solo pagas en efectivo al repartidor cuando recibes tu producto en casa. No necesitas tarjeta ni depósito previo.</p>
+    </details>
+    <details class="cc-faq__item">
+      <summary>¿Cuánto dura un frasco?</summary>
+      <p>Cada frasco contiene <strong>60 cápsulas</strong>. Para resultados óptimos se recomienda un tratamiento de <strong>8 a 12 semanas</strong>.</p>
+    </details>
+    <details class="cc-faq__item">
+      <summary>¿Cómo se toma?</summary>
+      <p>1 cápsula al día con tu última comida o 30 minutos antes de dormir.</p>
+    </details>
+    <details class="cc-faq__item">
+      <summary>¿Tiene efectos secundarios?</summary>
+      <p>Es una fórmula 100% natural. Si estás embarazada, lactando, tomas medicamentos o tienes alguna condición médica, consulta a tu médico antes de iniciar.</p>
+    </details>
+    <details class="cc-faq__item">
+      <summary>¿En qué horario me atienden?</summary>
+      <p>Atendemos consultas y pedidos las <strong>24 horas, los 7 días de la semana</strong>.</p>
+    </details>
+    <details class="cc-faq__item">
+      <summary>¿Y si tengo algún inconveniente con mi pedido?</summary>
+      <p>Atendemos cada caso de forma personalizada. Contáctanos y resolvemos contigo cualquier situación que surja con tu producto o entrega.</p>
+    </details>
+  </div>
+</section>
+
+<!-- final CTA -->
+<section class="cc-final-cta">
+  <div class="cc-container cc-final-cta__inner">
+    <h2>¿Lista para recuperar tu energía y desinflamar tu abdomen?</h2>
+    <p>Pide hoy tu Candida Cleanse. Pago contra entrega · Envío gratis · 1–3 días a todo Guatemala.</p>
+    <a href="#ccOrderForm" class="cc-cta cc-cta--primary cc-cta--large">🛒 SÍ, QUIERO MI CANDIDA CLEANSE</a>
+    <small>⏰ Oferta por tiempo limitado</small>
+  </div>
+</section>
+
+<!-- mobile sticky CTA -->
+<a href="#ccOrderForm" class="cc-sticky-cta">🛒 ORDENAR AHORA</a>
+
+{% schema %}
+{
+  "name": "Candida Cleanse Landing",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Candida Cleanse Landing"
+    }
+  ]
+}
+{% endschema %}
